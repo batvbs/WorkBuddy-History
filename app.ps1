@@ -37,7 +37,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$AppVersion = '2.0.1'
+$AppVersion = '2.0.2'
 
 # --------------------------------------------------------------------------
 # paths
@@ -5074,10 +5074,13 @@ function Invoke-PurgeSessions([string]$product, [string[]]$ids, [bool]$Backup = 
 # --------------------------------------------------------------------------
 function Get-ClientProcesses([string]$procName) {
     if ($NoProcessControl) { return @() }
-    if ($procName -eq '*') {
-        return @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -eq 'WorkBuddy' -or $_.ProcessName -eq 'WorkBuddyAI' })
-    }
-    return @(Get-Process -Name $procName -ErrorAction SilentlyContinue)
+    # The late-2026 client renamed its exe/process from <Product> to <Product>-app,
+    # so both spellings have to be matched. Only these exact names are used: a
+    # wildcard would also catch helper binaries such as workbuddy-cu / workbuddy-cua,
+    # which must never be killed.
+    $names = @(($procName + '-app'), $procName)
+    if ($procName -eq '*') { $names = @('WorkBuddy-app', 'WorkBuddyAI-app', 'WorkBuddy', 'WorkBuddyAI') }
+    return @(Get-Process -Name $names -ErrorAction SilentlyContinue)
 }
 
 function Get-CachedExePath([string]$product) {
@@ -5108,27 +5111,39 @@ function Find-ClientExe([string]$product) {
     #   5. a previously discovered path, but only if it still exists
     # Anything remembered is therefore only a hint for this machine, and is thrown
     # away the moment the file is gone.
+    # Since late 2026 the client ships as <Product>-app.exe under versions\<ver>\,
+    # so both names and that extra folder level are probed, new name first.
     $procName = Get-ProductProc $product
-    $exeName = $procName + '.exe'
+    $exeNames = @(($procName + '-app.exe'), ($procName + '.exe'))
 
     foreach ($p in (Get-ClientProcesses $procName)) {
         try { if ($p.Path) { Set-CachedExePath $product $p.Path; return $p.Path } } catch { }
     }
 
-    $found = Get-ExeFromAppPaths $exeName
-    if ($found) { Set-CachedExePath $product $found; return $found }
-
-    $found = Get-ExeFromUninstall $exeName
-    if ($found) { Set-CachedExePath $product $found; return $found }
-
-    $found = Get-ExeFromStartMenu $exeName $procName
-    if ($found) { Set-CachedExePath $product $found; return $found }
+    foreach ($exeName in $exeNames) {
+        $found = Get-ExeFromAppPaths $exeName
+        if ($found) { Set-CachedExePath $product $found; return $found }
+    }
+    foreach ($exeName in $exeNames) {
+        $found = Get-ExeFromUninstall $exeName
+        if ($found) { Set-CachedExePath $product $found; return $found }
+    }
+    foreach ($exeName in $exeNames) {
+        $found = Get-ExeFromStartMenu $exeName $procName
+        if ($found) { Set-CachedExePath $product $found; return $found }
+    }
 
     $cached = Get-CachedExePath $product
     if ($cached -and (Test-Path -LiteralPath $cached)) { return $cached }
 
+    # install roots from the uninstall records: this is where versions\ lives on
+    # a non-default install drive such as D:\app\WorkBuddy
+    foreach ($r in (Get-InstallRootsFromUninstall)) {
+        $hit = Find-ExeInRoot $r $exeNames
+        if ($hit) { Set-CachedExePath $product $hit; return $hit }
+    }
+
     # usual install locations, all relative to the environment
-    $candidates = New-Object System.Collections.Generic.List[string]
     $bases = New-Object System.Collections.Generic.List[string]
     if ($env:LOCALAPPDATA) { $bases.Add((Join-Path $env:LOCALAPPDATA 'Programs')) }
     if ($env:ProgramFiles) { $bases.Add($env:ProgramFiles) }
@@ -5136,26 +5151,73 @@ function Find-ClientExe([string]$product) {
     if ($env:APPDATA) { $bases.Add((Join-Path $env:APPDATA 'Local\Programs')) }
     foreach ($b in $bases) {
         foreach ($sub in @($procName, ($procName + ' AI'), ($procName + 'AI'), ($procName + ' International'))) {
-            $candidates.Add((Join-Path (Join-Path $b $sub) $exeName))
+            $hit = Find-ExeInRoot (Join-Path $b $sub) $exeNames
+            if ($hit) { Set-CachedExePath $product $hit; return $hit }
         }
-    }
-    foreach ($c in $candidates) {
-        if ($c -and (Test-Path -LiteralPath $c)) { Set-CachedExePath $product $c; return $c }
     }
 
     # last resort: one level of folders under the same bases, matched by name
     foreach ($b in $bases) {
         if (-not (Test-Path -LiteralPath $b)) { continue }
         try {
-            $hit = Get-ChildItem -LiteralPath $b -Directory -ErrorAction SilentlyContinue |
-                   Where-Object { $_.Name -like ($procName + '*') } |
-                   ForEach-Object { Join-Path $_.FullName $exeName } |
-                   Where-Object { Test-Path -LiteralPath $_ } |
-                   Select-Object -First 1
-            if ($hit) { Set-CachedExePath $product $hit; return $hit }
+            $dirs = @(Get-ChildItem -LiteralPath $b -Directory -ErrorAction SilentlyContinue |
+                      Where-Object { $_.Name -like ($procName + '*') })
+            foreach ($d in $dirs) {
+                $hit = Find-ExeInRoot $d.FullName $exeNames
+                if ($hit) { Set-CachedExePath $product $hit; return $hit }
+            }
         } catch { }
     }
     return ''
+}
+
+function Find-ExeInRoot([string]$root, [string[]]$exeNames) {
+    # A root may hold the exe directly (old layout) or under versions\<ver>\ (new).
+    # The versions layout is probed first: a stale launcher left in the root must
+    # not shadow the real client binary.
+    if (-not $root -or -not (Test-Path -LiteralPath $root)) { return '' }
+    $verDir = Join-Path $root 'versions'
+    if (Test-Path -LiteralPath $verDir) {
+        try {
+            $subs = @(Get-ChildItem -LiteralPath $verDir -Directory -ErrorAction SilentlyContinue |
+                      Sort-Object Name -Descending)
+            foreach ($s in $subs) {
+                foreach ($exeName in $exeNames) {
+                    $cand = Join-Path $s.FullName $exeName
+                    if (Test-Path -LiteralPath $cand) { return $cand }
+                }
+            }
+        } catch { }
+    }
+    foreach ($exeName in $exeNames) {
+        $direct = Join-Path $root $exeName
+        if (Test-Path -LiteralPath $direct) { return $direct }
+    }
+    return ''
+}
+
+function Get-InstallRootsFromUninstall() {
+    # InstallLocation values from the uninstall records, probed for the known exe
+    # names by the caller. DisplayIcon is already handled by Get-ExeFromUninstall.
+    $out = New-Object System.Collections.Generic.List[string]
+    $keys = @(
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )
+    foreach ($k in $keys) {
+        $items = @()
+        try { $items = @(Get-ItemProperty -Path $k -ErrorAction SilentlyContinue) } catch { continue }
+        foreach ($it in $items) {
+            $loc = ''
+            try { $loc = [string]$it.InstallLocation } catch { }
+            if ($loc) {
+                $loc = $loc.Trim('"').TrimEnd('\')
+                if ($loc -and -not $out.Contains($loc)) { $out.Add($loc) }
+            }
+        }
+    }
+    return $out.ToArray()
 }
 
 function Get-ExeFromAppPaths([string]$exeName) {

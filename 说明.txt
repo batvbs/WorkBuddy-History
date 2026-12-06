@@ -1,4 +1,4 @@
-﻿WorkBuddy 对话管家  v2.0.1
+﻿WorkBuddy 对话管家  v2.0.2
 =================================
 
 双击「启动 WorkBuddy 对话管家.vbs」即可使用，不需要安装任何东西。
@@ -13,7 +13,7 @@
 国内版和国际版是两套完全独立的数据，程序全程按版本分开处理，不会混：
 
               国内版                        国际版
-  客户端      WorkBuddy.exe                 WorkBuddyAI.exe
+  客户端      WorkBuddy.exe / -app.exe      WorkBuddyAI.exe / -app.exe
   对话数据    %USERPROFILE%\.workbuddy      %USERPROFILE%\.workbuddy-ai
   登录态      ...\auth\workbuddy-desktop.info   ...\auth\workbuddy-desktop-ai.info
   服务域名    workbuddy.cn                  workbuddy.ai
