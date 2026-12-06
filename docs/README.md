@@ -9,8 +9,8 @@
 
 | | 地址 | 条数 |
 |---|---|---|
-| 国际版 | `https://download.codebuddy.ai/connectors-config-v2/custom-model/customModelSettings.json` | providers 18 / modelOptions **162** |
-| 国内版 | `https://static.workbuddy.cn/connectors-config-v2/custom-model/customModelSettings.json` | providers 16 / modelOptions **161** |
+| 国际版 | `https://download.codebuddy.ai/connectors-config-v2/custom-model/customModelSettings.json` | providers 18 / modelOptions **161** |
+| 国内版 | `https://static.workbuddy.cn/connectors-config-v2/custom-model/customModelSettings.json` | providers 16 / modelOptions **172** |
 
 安装包里 `contexts.js` 里的那张表（`lz`，94 条）**只是拉取失败时的兜底**。
 一开始我按兜底表统计，得出「100% 覆盖」，是**虚高的**——
@@ -60,8 +60,8 @@
 
 | 数据 | 条数 | 命中 | 覆盖率 |
 |---|---|---|---|
-| 国际版（可见服务商下的模型选项） | 162 | 156 | **96.3%** |
-| 国内版（可见服务商下的模型选项） | 161 | 155 | **96.3%** |
+| 国际版（可见服务商下的模型选项） | 161 | 155 | **96.3%** |
+| 国内版（可见服务商下的模型选项） | 172 | 166 | **96.5%** |
 
 未命中的只剩 6 条/版，都是**故意不填**的：
 
@@ -109,6 +109,31 @@
     档位=高）与 `hy4*`（图片=是）。
   - 剩余的「csv 与某渠道配置不一致」均为**官方自营 vs 转售渠道**差异（腾讯
     tokenhub/-sg、tencent-coding 的改写值），csv 一律采信官方自营口径，不跟转售渠道走。
+
+### 2026-12-06 腾讯渠道核查
+
+重新拉取两版远端配置（国内版文件 Last-Modified 2026-11-30），只核查腾讯渠道 + 混元系：
+
+- **国内版 161 → 172（+11 / 移除 0 / 能力变化 0）**，新增全部挂在腾讯套餐渠道：
+  `glm-5.4`（仅 tencent-token-plan，**国内版独有**）、`glm-5.3-flashx`
+  （token-plan-pro/-pro-sg）、`kimi-k3.1-pro` / `-highspeed`、`minimax-m3.1-flash`
+  补挂到 token-plan 系列。混元系（hy3/hy4/hunyuan-*）零变化。
+- **国际版 162 → 161**：腾讯渠道 +20 / −14（`hy4` / `hy4-flash` 铺到全部套餐渠道；
+  tokenhub 收缩 GLM 转售；`deepseek-v4-flash` 迁移到 tokenhub），非腾讯渠道 +9 / −16
+  （kimi/minimax 系列换血，csv 已有精确行）。
+- **model.csv 修正（363 → 371 行）**：
+  - 新增 `glm-5.4` 精确行（原来落 `glm-5*` 通配，上下文 202752 vs 官方 1000000）。
+  - `kimi-k2.5` 图片 是→否（自营渠道已下架，现存渠道全部 supportsImages=false）；
+    `MiniMax-M2.5` / `-highspeed` 图片同样改否。
+  - 默认档位按官方 `defaultEffort=max` 修正：`kimi-k3`、`glm-5.3`、`glm-5.3*` 通配三连
+    的默认档 高→极致；`glm-5.2` 档位 高|极致→高|超高（官方明确档位只有 high/xhigh，
+    没有 max）。
+  - 删除一行上次插入留下的单列残行（`kimi-k2.8-preview`，只有 id、其余全空）。
+  - **未采纳**给 `deepseek-v3.2` 加 98304/32768 精确行的建议：那是 tokenhub 转售改写值，
+    加了会让官方 deepseek 渠道导入时也吃到 10 倍偏小的上限，与「采信自营口径」相悖。
+- 观察：腾讯侧把 1M 写作 `1000000`、智谱/月之暗面自营写作 `1048576`，是两种记法，
+  csv 保留自营的 1048576，不为迎合腾讯改；新上架思考模型的固定组合是
+  `onlyReasoning + canDisableThinking:false`（思考不可关）。
 
 ### 混元系列（内置表里没有，仍然预填了）
 

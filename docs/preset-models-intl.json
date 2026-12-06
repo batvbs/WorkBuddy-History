@@ -1,10 +1,11 @@
 {
  "_source": "https://download.codebuddy.ai/connectors-config-v2/custom-model/customModelSettings.json",
  "_note": "客户端「添加自定义模型」真正使用的配置（拉取失败才回落 contexts.js 里的本地兜底表）。providers 里的 disabledInRegions 决定该服务商在 domestic/overseas 下是否可见。",
+ "_fetched": "2026-12-06",
  "edition": "国际版(WorkBuddy)",
  "providerGroups": 4,
  "providers": 18,
- "modelOptions": 162,
+ "modelOptions": 161,
  "data": {
   "providerGroups": [
    {
@@ -542,28 +543,38 @@
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "kimi-k2.7-code",
-    "displayName": "Kimi K2.7 Code",
+    "model": "hy4",
+    "displayName": "Hy4",
     "supportsTools": true,
     "supportsImages": true,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
     "order": 3
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "kimi-k2.7-code-highspeed",
-    "displayName": "Kimi K2.7 Code HighSpeed",
+    "model": "hy4-flash",
+    "displayName": "Hy4 Flash",
     "supportsTools": true,
     "supportsImages": true,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
     "order": 4
    },
    {
@@ -589,6 +600,32 @@
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
+    "model": "kimi-k2.7-code",
+    "displayName": "Kimi K2.7 Code",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "order": 6
+   },
+   {
+    "providerId": "tencent-token-plan-pro-sg",
+    "model": "kimi-k2.7-code-highspeed",
+    "displayName": "Kimi K2.7 Code HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "order": 7
+   },
+   {
+    "providerId": "tencent-token-plan-pro-sg",
     "model": "minimax-m3",
     "displayName": "MiniMax-M3",
     "supportsTools": true,
@@ -596,45 +633,6 @@
     "supportsReasoning": true,
     "maxInputTokens": 1000000,
     "maxOutputTokens": 524288,
-    "order": 6
-   },
-   {
-    "providerId": "tencent-token-plan-pro-sg",
-    "model": "glm-5.2",
-    "displayName": "GLM-5.2",
-    "supportsTools": true,
-    "supportsImages": false,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "supportsReasoning": true,
-    "reasoning": {
-     "supportedEfforts": [
-      "high",
-      "xhigh"
-     ],
-     "defaultEffort": "high"
-    },
-    "order": 7
-   },
-   {
-    "providerId": "tencent-token-plan-pro-sg",
-    "model": "glm-5.3",
-    "displayName": "GLM-5.3",
-    "supportsTools": true,
-    "supportsImages": false,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "reasoning": {
-     "canDisableThinking": false,
-     "defaultEffort": "max",
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ]
-    },
     "order": 8
    },
    {
@@ -660,14 +658,19 @@
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek-v4-flash",
-    "displayName": "DeepSeek-V4-Flash",
+    "model": "glm-5.3",
+    "displayName": "GLM-5.3",
     "supportsTools": true,
     "supportsImages": false,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
     "supportsReasoning": true,
+    "onlyReasoning": true,
     "reasoning": {
-     "defaultEffort": "high",
+     "canDisableThinking": false,
+     "defaultEffort": "max",
      "supportedEfforts": [
+      "low",
       "high",
       "max"
      ]
@@ -676,26 +679,30 @@
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek-v4-pro",
-    "displayName": "DeepSeek-V4-Pro",
+    "model": "glm-5.2",
+    "displayName": "GLM-5.2",
     "supportsTools": true,
     "supportsImages": false,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
     "supportsReasoning": true,
     "reasoning": {
-     "defaultEffort": "high",
      "supportedEfforts": [
       "high",
-      "max"
-     ]
+      "xhigh"
+     ],
+     "defaultEffort": "high"
     },
     "order": 11
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek-v4-flash-0731",
-    "displayName": "DeepSeek-V4-Flash 0731 (Official version)",
+    "model": "deepseek/deepseek-flash",
+    "displayName": "DeepSeek-V4.1-Flash-1017 (Vendor Direct)",
     "supportsTools": true,
-    "supportsImages": false,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
     "supportsReasoning": true,
     "reasoning": {
      "defaultEffort": "high",
@@ -704,32 +711,30 @@
       "max"
      ]
     },
+    "order": 12
+   },
+   {
+    "providerId": "tencent-token-plan-pro-sg",
+    "model": "deepseek-v4.1-flash",
+    "displayName": "DeepSeek-V4.1-Flash",
+    "supportsTools": true,
+    "supportsImages": true,
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "order": 12
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 13
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
     "model": "deepseek-v4-pro-0813",
     "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 13
-   },
-   {
-    "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek-v4-flash-202605",
-    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
     "supportsTools": true,
     "supportsImages": false,
     "supportsReasoning": true,
@@ -764,10 +769,10 @@
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek/deepseek-v4-flash-vision-exp",
-    "displayName": "DeepSeek-V4-Flash-Vision-Exp (Vendor Direct)",
+    "model": "deepseek-v4-flash-202605",
+    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
     "supportsTools": true,
-    "supportsImages": true,
+    "supportsImages": false,
     "supportsReasoning": true,
     "reasoning": {
      "defaultEffort": "high",
@@ -782,12 +787,10 @@
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek-v4.1-flash",
-    "displayName": "DeepSeek-V4.1-Flash",
+    "model": "deepseek/deepseek-v4-flash-vision-exp",
+    "displayName": "DeepSeek-V4-Flash-Vision-Exp (Vendor Direct)",
     "supportsTools": true,
     "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
     "supportsReasoning": true,
     "reasoning": {
      "defaultEffort": "high",
@@ -796,17 +799,19 @@
       "max"
      ]
     },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
     "order": 17
    },
    {
     "providerId": "tencent-token-plan-pro-sg",
-    "model": "deepseek/deepseek-flash",
-    "displayName": "DeepSeek-V4.1-Flash (Vendor Direct)",
+    "model": "deepseek-v4-pro",
+    "displayName": "DeepSeek-V4-Pro",
     "supportsTools": true,
-    "supportsImages": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "supportsReasoning": true,
     "reasoning": {
      "defaultEffort": "high",
      "supportedEfforts": [
@@ -860,215 +865,50 @@
    },
    {
     "providerId": "tencent-token-plan-pro",
-    "model": "kimi-k2.7-code",
-    "displayName": "Kimi K2.7 Code",
+    "model": "hy4-preview",
+    "displayName": "Hy4 preview",
     "supportsTools": true,
-    "supportsImages": true,
+    "supportsImages": false,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
     "order": 2
    },
    {
     "providerId": "tencent-token-plan-pro",
-    "model": "kimi-k2.7-code-highspeed",
-    "displayName": "Kimi K2.7 Code HighSpeed",
+    "model": "hy4",
+    "displayName": "Hy4",
     "supportsTools": true,
     "supportsImages": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
     "order": 3
    },
    {
     "providerId": "tencent-token-plan-pro",
-    "model": "minimax-m3",
-    "displayName": "MiniMax-M3",
+    "model": "hy4-flash",
+    "displayName": "Hy4 Flash",
     "supportsTools": true,
     "supportsImages": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 524288,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
     "order": 4
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "glm-5.2",
-    "displayName": "GLM-5.2",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "order": 5
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "glm-5.3",
-    "displayName": "GLM-5.3",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "reasoning": {
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ],
-     "defaultEffort": "max",
-     "canDisableThinking": false
-    },
-    "onlyReasoning": true,
-    "order": 6
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek-v4-flash",
-    "displayName": "DeepSeek-V4-Flash",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 7
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek-v4-pro",
-    "displayName": "DeepSeek-V4-Pro",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 8
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek-v4-flash-202605",
-    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 9
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek-v4-pro-202606",
-    "displayName": "DeepSeek-V4-Pro (Vendor Direct)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 10
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek-v4-flash-0731",
-    "displayName": "DeepSeek-V4-Flash 0731 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 11
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek-v4-pro-0813",
-    "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 12
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "deepseek/deepseek-v4-flash-vision-exp",
-    "displayName": "DeepSeek-V4-Flash-Vision-Exp (Vendor Direct)",
-    "supportsTools": true,
-    "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 13
-   },
-   {
-    "providerId": "tencent-token-plan-pro",
-    "model": "glm-5.3-flash",
-    "displayName": "GLM-5.3-Flash",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "reasoning": {
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ],
-     "defaultEffort": "high",
-     "canDisableThinking": false
-    },
-    "onlyReasoning": true,
-    "order": 14
    },
    {
     "providerId": "tencent-token-plan-pro",
@@ -1089,18 +929,115 @@
     },
     "maxInputTokens": 1000000,
     "maxOutputTokens": 1000000,
-    "order": 15
+    "order": 5
    },
    {
     "providerId": "tencent-token-plan-pro",
-    "model": "hy4-preview",
-    "displayName": "Hy4 preview",
+    "model": "kimi-k2.7-code",
+    "displayName": "Kimi K2.7 Code",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 6
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "kimi-k2.7-code-highspeed",
+    "displayName": "Kimi K2.7 Code HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 7
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "minimax-m3",
+    "displayName": "MiniMax-M3",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 524288,
+    "order": 8
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "glm-5.3-flash",
+    "displayName": "GLM-5.3-Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "defaultEffort": "high",
+     "canDisableThinking": false
+    },
+    "onlyReasoning": true,
+    "order": 9
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "glm-5.3",
+    "displayName": "GLM-5.3",
     "supportsTools": true,
     "supportsImages": false,
-    "maxInputTokens": 983040,
-    "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "order": 16
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "defaultEffort": "max",
+     "canDisableThinking": false
+    },
+    "onlyReasoning": true,
+    "order": 10
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "glm-5.2",
+    "displayName": "GLM-5.2",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "order": 11
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "deepseek/deepseek-flash",
+    "displayName": "DeepSeek-V4.1-Flash-1017 (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 12
    },
    {
     "providerId": "tencent-token-plan-pro",
@@ -1118,17 +1055,89 @@
       "max"
      ]
     },
-    "order": 17
+    "order": 13
    },
    {
     "providerId": "tencent-token-plan-pro",
-    "model": "deepseek/deepseek-flash",
-    "displayName": "DeepSeek-V4.1-Flash (Vendor Direct)",
+    "model": "deepseek-v4-pro-0813",
+    "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 14
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "deepseek-v4-pro-202606",
+    "displayName": "DeepSeek-V4-Pro (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 15
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "deepseek-v4-flash-202605",
+    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 16
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "deepseek/deepseek-v4-flash-vision-exp",
+    "displayName": "DeepSeek-V4-Flash-Vision-Exp (Vendor Direct)",
     "supportsTools": true,
     "supportsImages": true,
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
     "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 17
+   },
+   {
+    "providerId": "tencent-token-plan-pro",
+    "model": "deepseek-v4-pro",
+    "displayName": "DeepSeek-V4-Pro",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
     "reasoning": {
      "defaultEffort": "high",
      "supportedEfforts": [
@@ -1182,12 +1191,50 @@
    },
    {
     "providerId": "tencent-token-plan",
-    "model": "kimi-k2.6",
-    "displayName": "Kimi-K2.6",
+    "model": "hy4-preview",
+    "displayName": "Hy4 preview",
     "supportsTools": true,
-    "supportsImages": true,
+    "supportsImages": false,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
     "supportsReasoning": true,
     "order": 2
+   },
+   {
+    "providerId": "tencent-token-plan",
+    "model": "hy4",
+    "displayName": "Hy4",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
+    "order": 3
+   },
+   {
+    "providerId": "tencent-token-plan",
+    "model": "hy4-flash",
+    "displayName": "Hy4 Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
+    "order": 4
    },
    {
     "providerId": "tencent-token-plan",
@@ -1208,7 +1255,18 @@
      ],
      "canDisableThinking": false
     },
-    "order": 3
+    "order": 5
+   },
+   {
+    "providerId": "tencent-token-plan",
+    "model": "kimi-k2.6",
+    "displayName": "Kimi-K2.6",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 6
    },
    {
     "providerId": "tencent-token-plan",
@@ -1219,25 +1277,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 524288,
     "supportsReasoning": true,
-    "order": 4
-   },
-   {
-    "providerId": "tencent-token-plan",
-    "model": "glm-5.2",
-    "displayName": "GLM-5.2",
-    "supportsTools": true,
-    "supportsImages": false,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "supportsReasoning": true,
-    "reasoning": {
-     "supportedEfforts": [
-      "high",
-      "xhigh"
-     ],
-     "defaultEffort": "high"
-    },
-    "order": 5
+    "order": 7
    },
    {
     "providerId": "tencent-token-plan",
@@ -1258,14 +1298,34 @@
      "canDisableThinking": false
     },
     "onlyReasoning": true,
-    "order": 6
+    "order": 8
    },
    {
     "providerId": "tencent-token-plan",
-    "model": "deepseek-v4-flash-202605",
-    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
+    "model": "glm-5.2",
+    "displayName": "GLM-5.2",
     "supportsTools": true,
     "supportsImages": false,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "supportsReasoning": true,
+    "reasoning": {
+     "supportedEfforts": [
+      "high",
+      "xhigh"
+     ],
+     "defaultEffort": "high"
+    },
+    "order": 9
+   },
+   {
+    "providerId": "tencent-token-plan",
+    "model": "deepseek/deepseek-flash",
+    "displayName": "DeepSeek-V4.1-Flash-1017 (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
     "supportsReasoning": true,
     "reasoning": {
      "defaultEffort": "high",
@@ -1274,9 +1334,7 @@
       "max"
      ]
     },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 7
+    "order": 10
    },
    {
     "providerId": "tencent-token-plan",
@@ -1294,27 +1352,14 @@
     },
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "order": 8
+    "order": 11
    },
    {
     "providerId": "tencent-token-plan",
-    "model": "hy4-preview",
-    "displayName": "Hy4 preview",
+    "model": "deepseek-v4-flash-202605",
+    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
     "supportsTools": true,
     "supportsImages": false,
-    "maxInputTokens": 983040,
-    "maxOutputTokens": 65536,
-    "supportsReasoning": true,
-    "order": 9
-   },
-   {
-    "providerId": "tencent-token-plan",
-    "model": "deepseek/deepseek-flash",
-    "displayName": "DeepSeek-V4.1-Flash (Vendor Direct)",
-    "supportsTools": true,
-    "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
     "supportsReasoning": true,
     "reasoning": {
      "defaultEffort": "high",
@@ -1323,7 +1368,9 @@
       "max"
      ]
     },
-    "order": 10
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 12
    },
    {
     "providerId": "tencent-token-plan",
@@ -1334,7 +1381,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 131072,
     "supportsReasoning": true,
-    "order": 11
+    "order": 13
    },
    {
     "providerId": "tencent-coding",
@@ -1462,14 +1509,14 @@
    },
    {
     "providerId": "kimi-coding",
-    "model": "kimi-k3",
-    "displayName": "Kimi K3",
+    "model": "k3.1-pro",
+    "displayName": "Kimi K3.1 Pro",
     "supportsTools": true,
     "supportsImages": true,
     "supportsReasoning": true,
     "onlyReasoning": true,
     "reasoning": {
-     "defaultEffort": "max",
+     "defaultEffort": "high",
      "supportedEfforts": [
       "low",
       "high",
@@ -1477,43 +1524,96 @@
      ],
      "canDisableThinking": false
     },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
+    "maxInputTokens": 1048576,
     "order": 1,
     "recommended": true
    },
    {
     "providerId": "kimi-coding",
-    "model": "kimi-k2.6",
-    "displayName": "Kimi K2.6",
+    "model": "k3.1-pro-highspeed",
+    "displayName": "Kimi K3.1 Pro HighSpeed",
     "supportsTools": true,
     "supportsImages": true,
     "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1048576,
     "order": 2
    },
    {
     "providerId": "kimi-coding",
-    "model": "kimi-k2.5",
-    "displayName": "Kimi K2.5",
+    "model": "k3",
+    "displayName": "Kimi K3",
     "supportsTools": true,
     "supportsImages": true,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": true
+    },
+    "maxInputTokens": 1048576,
     "order": 3
    },
    {
     "providerId": "kimi-coding",
-    "model": "kimi-k2-0905-preview",
-    "displayName": "Kimi K2 (2024-09-05 Preview)",
+    "model": "k3-256k",
+    "displayName": "Kimi K3 256K",
     "supportsTools": true,
-    "supportsImages": false,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": true
+    },
+    "maxInputTokens": 262144,
     "order": 4
    },
    {
     "providerId": "kimi-coding",
-    "model": "kimi-k2-turbo-preview",
-    "displayName": "Kimi K2 Turbo Preview",
+    "model": "kimi-for-coding",
+    "displayName": "Kimi K2.8 Preview",
     "supportsTools": true,
-    "supportsImages": false,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": true
+    },
+    "maxInputTokens": 1048576,
     "order": 5
+   },
+   {
+    "providerId": "kimi-coding",
+    "model": "kimi-for-coding-highspeed",
+    "displayName": "Kimi K2.7 Code HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 262144,
+    "order": 6
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1528,20 +1628,110 @@
    },
    {
     "providerId": "tencent-tokenhub-sg",
+    "model": "hy4",
+    "displayName": "Hy4",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
+    "order": 2
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "hy4-flash",
+    "displayName": "Hy4 Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
+    "order": 3
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
     "model": "hy3",
     "displayName": "Hy3",
     "supportsTools": true,
     "supportsImages": false,
     "supportsReasoning": true,
     "maxInputTokens": 192000,
-    "maxOutputTokens": 128000,
-    "order": 2,
+    "maxOutputTokens": 131072,
+    "order": 4,
     "recommended": true
    },
    {
     "providerId": "tencent-tokenhub-sg",
-    "model": "deepseek-v4-flash-202605",
-    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
+    "model": "deepseek-v4.1-flash-1017",
+    "displayName": "DeepSeek-V4.1-Flash-1017",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 5
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "deepseek/deepseek-flash",
+    "displayName": "DeepSeek-V4.1-Flash-1017 (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 6
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "deepseek-v4.1-flash",
+    "displayName": "DeepSeek-V4.1-Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 7
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "deepseek-v4-pro-0813",
+    "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
     "supportsTools": true,
     "supportsImages": false,
     "supportsReasoning": true,
@@ -1554,7 +1744,7 @@
     },
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "order": 3
+    "order": 8
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1572,7 +1762,25 @@
     },
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "order": 4
+    "order": 9
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "deepseek-v4-flash-202605",
+    "displayName": "DeepSeek-V4-Flash (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 10
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1590,41 +1798,7 @@
       "max"
      ]
     },
-    "order": 5
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "deepseek-v4-flash-0731",
-    "displayName": "DeepSeek-V4-Flash 0731 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 6
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "deepseek-v4-flash",
-    "displayName": "DeepSeek-V4-Flash",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 7
+    "order": 11
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1640,7 +1814,27 @@
       "max"
      ]
     },
-    "order": 8
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 12
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "deepseek-v4-flash",
+    "displayName": "DeepSeek-V4-Flash",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 13
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1651,7 +1845,7 @@
     "maxInputTokens": 98304,
     "maxOutputTokens": 32768,
     "supportsReasoning": true,
-    "order": 9
+    "order": 14
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1672,218 +1866,7 @@
      "canDisableThinking": false
     },
     "onlyReasoning": true,
-    "order": 10
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "glm-5.3",
-    "displayName": "GLM-5.3",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "reasoning": {
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ],
-     "defaultEffort": "max",
-     "canDisableThinking": false
-    },
-    "onlyReasoning": true,
-    "order": 11
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "glm-5.2",
-    "displayName": "GLM-5.2",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "order": 12
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "glm-5.1",
-    "displayName": "GLM-5.1",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 13
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "glm-5v-turbo",
-    "displayName": "GLM-5V-Turbo",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "order": 14
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "glm-5-turbo",
-    "displayName": "GLM-5-Turbo",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
     "order": 15
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "glm-5",
-    "displayName": "GLM-5",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 16
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "kimi-k3",
-    "displayName": "Kimi K3",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "reasoning": {
-     "defaultEffort": "max",
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ],
-     "canDisableThinking": false
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "order": 17
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "kimi-k2.7-code",
-    "displayName": "Kimi K2.7 Code",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
-    "order": 18
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "kimi-k2.7-code-highspeed",
-    "displayName": "Kimi K2.7 Code HighSpeed",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
-    "order": 19
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "kimi-k2.6",
-    "displayName": "Kimi-K2.6",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
-    "order": 20
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "minimax-m3",
-    "displayName": "MiniMax-M3",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 524288,
-    "order": 21
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "minimax-m2.7",
-    "displayName": "MiniMax-M2.7",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 22
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "mimo-v2.5-pro",
-    "displayName": "MiMo-V2.5-Pro",
-    "supportsTools": true,
-    "supportsImages": false,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "supportsReasoning": true,
-    "order": 23
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "deepseek-v4-pro-0813",
-    "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 24
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "deepseek-v4.1-flash",
-    "displayName": "DeepSeek-V4.1-Flash",
-    "supportsTools": true,
-    "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 25
-   },
-   {
-    "providerId": "tencent-tokenhub-sg",
-    "model": "deepseek/deepseek-flash",
-    "displayName": "DeepSeek-V4.1-Flash (Vendor Direct)",
-    "supportsTools": true,
-    "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 26
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1904,7 +1887,102 @@
      "canDisableThinking": false
     },
     "onlyReasoning": true,
-    "order": 27
+    "order": 16
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "glm-5.3",
+    "displayName": "GLM-5.3",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "defaultEffort": "max",
+     "canDisableThinking": false
+    },
+    "onlyReasoning": true,
+    "order": 17
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "glm-5.2",
+    "displayName": "GLM-5.2",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "order": 18
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k3.1-pro-highspeed",
+    "displayName": "Kimi K3.1 Pro HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 1000000,
+    "order": 19
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k3.1-pro",
+    "displayName": "Kimi K3.1 Pro",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 1000000,
+    "order": 20
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k3",
+    "displayName": "Kimi K3",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 1000000,
+    "order": 21
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1923,7 +2001,86 @@
       "max"
      ]
     },
+    "order": 22
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k2.7-code",
+    "displayName": "Kimi K2.7 Code",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 23
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k2.7-code-highspeed",
+    "displayName": "Kimi K2.7 Code HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 24
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k2.6",
+    "displayName": "Kimi-K2.6",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 25
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "kimi-k2.5",
+    "displayName": "Kimi-K2.5",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 229376,
+    "maxOutputTokens": 16384,
+    "order": 26
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "minimax-m3.1-flash",
+    "displayName": "MiniMax-M3.1-Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 524288,
+    "order": 27
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "minimax-m3",
+    "displayName": "MiniMax-M3",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 524288,
     "order": 28
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "minimax-m2.7",
+    "displayName": "MiniMax-M2.7",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "order": 29
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1934,7 +2091,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 131072,
     "supportsReasoning": true,
-    "order": 29
+    "order": 30
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1945,7 +2102,18 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 131072,
     "supportsReasoning": true,
-    "order": 30
+    "order": 31
+   },
+   {
+    "providerId": "tencent-tokenhub-sg",
+    "model": "mimo-v2.5-pro",
+    "displayName": "MiMo-V2.5-Pro",
+    "supportsTools": true,
+    "supportsImages": false,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "supportsReasoning": true,
+    "order": 32
    },
    {
     "providerId": "tencent-tokenhub-sg",
@@ -1956,7 +2124,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "order": 31
+    "order": 33
    },
    {
     "providerId": "tencent-tokenhub",
@@ -1971,20 +2139,110 @@
    },
    {
     "providerId": "tencent-tokenhub",
+    "model": "hy4",
+    "displayName": "Hy4",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
+    "order": 2
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "hy4-flash",
+    "displayName": "Hy4 Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 983040,
+    "maxOutputTokens": 65536,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high"
+     ],
+     "canDisableThinking": true
+    },
+    "order": 3
+   },
+   {
+    "providerId": "tencent-tokenhub",
     "model": "hy3",
     "displayName": "Hy3",
     "supportsTools": true,
     "supportsImages": false,
     "supportsReasoning": true,
     "maxInputTokens": 192000,
-    "maxOutputTokens": 128000,
-    "order": 2,
+    "maxOutputTokens": 131072,
+    "order": 4,
     "recommended": true
    },
    {
     "providerId": "tencent-tokenhub",
-    "model": "deepseek-v4-flash-202605",
-    "displayName": "DeepSeek-V4-Flash (Official version,Vendor Direct)",
+    "model": "deepseek-v4.1-flash-1017",
+    "displayName": "DeepSeek-V4.1-Flash-1017",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 5
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "deepseek/deepseek-flash",
+    "displayName": "DeepSeek-V4.1-Flash-1017 (Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 6
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "deepseek-v4.1-flash",
+    "displayName": "DeepSeek-V4.1-Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "order": 7
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "deepseek-v4-pro-0813",
+    "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
     "supportsTools": true,
     "supportsImages": false,
     "supportsReasoning": true,
@@ -1997,7 +2255,7 @@
     },
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "order": 3
+    "order": 8
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2015,7 +2273,25 @@
     },
     "maxInputTokens": 1000000,
     "maxOutputTokens": 384000,
-    "order": 4
+    "order": 9
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "deepseek-v4-flash-202605",
+    "displayName": "DeepSeek-V4-Flash (Official version,Vendor Direct)",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 10
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2033,41 +2309,7 @@
       "max"
      ]
     },
-    "order": 5
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "deepseek-v4-flash-0731",
-    "displayName": "DeepSeek-V4-Flash 0731 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 6
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "deepseek-v4-flash",
-    "displayName": "DeepSeek-V4-Flash",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 7
+    "order": 11
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2083,7 +2325,27 @@
       "max"
      ]
     },
-    "order": 8
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 12
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "deepseek-v4-flash",
+    "displayName": "DeepSeek-V4-Flash",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "reasoning": {
+     "defaultEffort": "high",
+     "supportedEfforts": [
+      "high",
+      "max"
+     ]
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 384000,
+    "order": 13
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2094,7 +2356,7 @@
     "maxInputTokens": 98304,
     "maxOutputTokens": 32768,
     "supportsReasoning": true,
-    "order": 9
+    "order": 14
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2115,218 +2377,7 @@
      "canDisableThinking": false
     },
     "onlyReasoning": true,
-    "order": 10
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "glm-5.3",
-    "displayName": "GLM-5.3",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "reasoning": {
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ],
-     "defaultEffort": "max",
-     "canDisableThinking": false
-    },
-    "onlyReasoning": true,
-    "order": 11
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "glm-5.2",
-    "displayName": "GLM-5.2",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "order": 12
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "glm-5.1",
-    "displayName": "GLM-5.1",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 13
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "glm-5v-turbo",
-    "displayName": "GLM-5V-Turbo",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "order": 14
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "glm-5-turbo",
-    "displayName": "GLM-5-Turbo",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
     "order": 15
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "glm-5",
-    "displayName": "GLM-5",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 16
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "kimi-k3",
-    "displayName": "Kimi K3",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "reasoning": {
-     "defaultEffort": "max",
-     "supportedEfforts": [
-      "low",
-      "high",
-      "max"
-     ],
-     "canDisableThinking": false
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 1000000,
-    "order": 17
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "kimi-k2.7-code",
-    "displayName": "Kimi K2.7 Code",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
-    "order": 18
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "kimi-k2.7-code-highspeed",
-    "displayName": "Kimi K2.7 Code HighSpeed",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "onlyReasoning": true,
-    "canDisableThinking": false,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
-    "order": 19
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "kimi-k2.6",
-    "displayName": "Kimi-K2.6",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "maxInputTokens": 262144,
-    "maxOutputTokens": 262144,
-    "order": 20
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "minimax-m3",
-    "displayName": "MiniMax-M3",
-    "supportsTools": true,
-    "supportsImages": true,
-    "supportsReasoning": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 524288,
-    "order": 21
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "minimax-m2.7",
-    "displayName": "MiniMax-M2.7",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 22
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "mimo-v2.5-pro",
-    "displayName": "MiMo-V2.5-Pro",
-    "supportsTools": true,
-    "supportsImages": false,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "supportsReasoning": true,
-    "order": 23
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "deepseek-v4-pro-0813",
-    "displayName": "DeepSeek-V4-Pro 0813 (Official version)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "order": 24
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "deepseek-v4.1-flash",
-    "displayName": "DeepSeek-V4.1-Flash",
-    "supportsTools": true,
-    "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 25
-   },
-   {
-    "providerId": "tencent-tokenhub",
-    "model": "deepseek/deepseek-flash",
-    "displayName": "DeepSeek-V4.1-Flash (Vendor Direct)",
-    "supportsTools": true,
-    "supportsImages": true,
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 384000,
-    "supportsReasoning": true,
-    "reasoning": {
-     "defaultEffort": "high",
-     "supportedEfforts": [
-      "high",
-      "max"
-     ]
-    },
-    "order": 26
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2347,7 +2398,102 @@
      "canDisableThinking": false
     },
     "onlyReasoning": true,
-    "order": 27
+    "order": 16
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "glm-5.3",
+    "displayName": "GLM-5.3",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "reasoning": {
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "defaultEffort": "max",
+     "canDisableThinking": false
+    },
+    "onlyReasoning": true,
+    "order": 17
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "glm-5.2",
+    "displayName": "GLM-5.2",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "order": 18
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k3.1-pro-highspeed",
+    "displayName": "Kimi K3.1 Pro HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 1000000,
+    "order": 19
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k3.1-pro",
+    "displayName": "Kimi K3.1 Pro",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 1000000,
+    "order": 20
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k3",
+    "displayName": "Kimi K3",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 1000000,
+    "order": 21
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2366,7 +2512,86 @@
       "max"
      ]
     },
+    "order": 22
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k2.7-code",
+    "displayName": "Kimi K2.7 Code",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 23
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k2.7-code-highspeed",
+    "displayName": "Kimi K2.7 Code HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "canDisableThinking": false,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 24
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k2.6",
+    "displayName": "Kimi-K2.6",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 262144,
+    "maxOutputTokens": 262144,
+    "order": 25
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "kimi-k2.5",
+    "displayName": "Kimi-K2.5",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "maxInputTokens": 229376,
+    "maxOutputTokens": 16384,
+    "order": 26
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "minimax-m3.1-flash",
+    "displayName": "MiniMax-M3.1-Flash",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 524288,
+    "order": 27
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "minimax-m3",
+    "displayName": "MiniMax-M3",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 524288,
     "order": 28
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "minimax-m2.7",
+    "displayName": "MiniMax-M2.7",
+    "supportsTools": true,
+    "supportsImages": false,
+    "supportsReasoning": true,
+    "order": 29
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2377,7 +2602,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 131072,
     "supportsReasoning": true,
-    "order": 29
+    "order": 30
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2388,7 +2613,18 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 131072,
     "supportsReasoning": true,
-    "order": 30
+    "order": 31
+   },
+   {
+    "providerId": "tencent-tokenhub",
+    "model": "mimo-v2.5-pro",
+    "displayName": "MiMo-V2.5-Pro",
+    "supportsTools": true,
+    "supportsImages": false,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 131072,
+    "supportsReasoning": true,
+    "order": 32
    },
    {
     "providerId": "tencent-tokenhub",
@@ -2399,7 +2635,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 65536,
     "supportsReasoning": true,
-    "order": 31
+    "order": 33
    },
    {
     "providerId": "glm-open-platform",
@@ -2460,6 +2696,49 @@
    },
    {
     "providerId": "kimi-intl",
+    "model": "kimi-k3.1-pro",
+    "displayName": "Kimi K3.1 Pro",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "order": 1,
+    "recommended": true
+   },
+   {
+    "providerId": "kimi-intl",
+    "model": "kimi-k3.1-pro-highspeed",
+    "displayName": "Kimi K3.1 Pro HighSpeed",
+    "supportsTools": true,
+    "supportsImages": true,
+    "supportsReasoning": true,
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "high",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "order": 2
+   },
+   {
+    "providerId": "kimi-intl",
     "model": "kimi-k3",
     "displayName": "Kimi K3",
     "supportsTools": true,
@@ -2475,10 +2754,9 @@
      ],
      "canDisableThinking": false
     },
-    "maxInputTokens": 1000000,
-    "maxOutputTokens": 131072,
-    "order": 1,
-    "recommended": true
+    "maxInputTokens": 1048576,
+    "maxOutputTokens": 1048576,
+    "order": 3
    },
    {
     "providerId": "kimi-intl",
@@ -2487,57 +2765,31 @@
     "supportsTools": true,
     "supportsImages": true,
     "supportsReasoning": true,
-    "order": 2
-   },
-   {
-    "providerId": "kimi-intl",
-    "model": "kimi-k2.5",
-    "displayName": "Kimi K2.5",
-    "supportsTools": true,
-    "supportsImages": true,
-    "order": 3
-   },
-   {
-    "providerId": "kimi-intl",
-    "model": "kimi-k2-turbo-preview",
-    "displayName": "Kimi K2 Turbo Preview",
-    "supportsTools": true,
-    "supportsImages": false,
     "order": 4
    },
    {
-    "providerId": "kimi-intl",
-    "model": "kimi-k2-thinking-turbo",
-    "displayName": "Kimi K2 Thinking Turbo",
+    "providerId": "minimax-intl",
+    "model": "MiniMax-M3.1-Flash",
+    "displayName": "MiniMax-M3.1-Flash",
     "supportsTools": true,
-    "supportsImages": false,
+    "supportsImages": true,
+    "maxInputTokens": 1000000,
+    "maxOutputTokens": 524288,
     "supportsReasoning": true,
-    "order": 5
-   },
-   {
-    "providerId": "kimi-intl",
-    "model": "kimi-k2-thinking",
-    "displayName": "Kimi K2 Thinking",
-    "supportsTools": true,
-    "supportsImages": false,
-    "supportsReasoning": true,
-    "order": 6
-   },
-   {
-    "providerId": "kimi-intl",
-    "model": "kimi-k2-0905-preview",
-    "displayName": "Kimi K2 (2024-09-05 Preview)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "order": 7
-   },
-   {
-    "providerId": "kimi-intl",
-    "model": "kimi-k2-0711-preview",
-    "displayName": "Kimi K2 (2024-07-11 Preview)",
-    "supportsTools": true,
-    "supportsImages": false,
-    "order": 8
+    "onlyReasoning": true,
+    "reasoning": {
+     "defaultEffort": "max",
+     "supportedEfforts": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ],
+     "canDisableThinking": false
+    },
+    "order": 1,
+    "recommended": true
    },
    {
     "providerId": "minimax-intl",
@@ -2548,48 +2800,7 @@
     "maxInputTokens": 1000000,
     "maxOutputTokens": 524288,
     "supportsReasoning": true,
-    "order": 1,
-    "recommended": true
-   },
-   {
-    "providerId": "minimax-intl",
-    "model": "MiniMax-M2.5",
-    "displayName": "MiniMax-M2.5",
-    "supportsTools": true,
-    "supportsImages": true,
     "order": 2
-   },
-   {
-    "providerId": "minimax-intl",
-    "model": "MiniMax-M2.5-highspeed",
-    "displayName": "MiniMax-M2.5 High Speed",
-    "supportsTools": true,
-    "supportsImages": true,
-    "order": 3
-   },
-   {
-    "providerId": "minimax-intl",
-    "model": "MiniMax-M2.1",
-    "displayName": "MiniMax-M2.1",
-    "supportsTools": true,
-    "supportsImages": false,
-    "order": 4
-   },
-   {
-    "providerId": "minimax-intl",
-    "model": "MiniMax-M2.1-highspeed",
-    "displayName": "MiniMax-M2.1 High Speed",
-    "supportsTools": true,
-    "supportsImages": false,
-    "order": 5
-   },
-   {
-    "providerId": "minimax-intl",
-    "model": "MiniMax-M2",
-    "displayName": "MiniMax-M2",
-    "supportsTools": true,
-    "supportsImages": false,
-    "order": 6
    },
    {
     "providerId": "deepseek",
