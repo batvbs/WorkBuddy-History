@@ -995,7 +995,8 @@ const ERR = {
   selected_ids_required:'请求缺少要恢复的对话清单，请重新确认恢复',
   selected_ids_must_be_array:'选择的对话数据不合法，请重新打开清单再选一次',
   selected_ids_invalid:'选择的对话里有无效的条目，请重新打开清单再选一次',
-  too_many_selected:'一次最多恢复 5000 个对话，请少选一些再确认'
+  too_many_selected:'一次最多恢复 5000 个对话，请少选一些再确认',
+  client_stop_failed:'没能关掉客户端，它可能还在运行——请手动退出后再试'
 };
 const errText = e => {
   const s = String(e == null ? '' : e);
@@ -2957,8 +2958,8 @@ $('#btnAllSessions').onclick = async ()=>{
         try{
           await api('/api/client/stop', { product: r.edition || state.edition });
           changed = true; close();
-          // 用后端重拉后的 running 为准：Stop-Client 会吞掉结束进程的失败，
-          // 只看接口成功就报「已关闭」会在客户端仍活着时给出错误结论。
+          // 接口现在会在「关不掉」时返回 ok:false（走 catch），但进程仍可能在
+          // 12 秒判定之后又复活，所以这里再按后端重拉的 running 复核一次。
           const verified = await reloadList();
           if(!verified) toast('已发送关闭指令，但没能读到客户端状态，请点刷新确认');
           else if(running) toast('关闭失败：客户端仍在运行，请手动退出后再试', 'err');

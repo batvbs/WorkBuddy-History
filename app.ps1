@@ -1,5 +1,5 @@
 <#
-  WorkBuddy Keeper 2.0.1
+  WorkBuddy Keeper 2.0.3
   Session backup / restore + account switch for the WorkBuddy desktop client.
   Supports both editions (China and international) side by side.
 
@@ -37,7 +37,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
-$AppVersion = '2.0.2'
+$AppVersion = '2.0.3'
 
 # --------------------------------------------------------------------------
 # paths
@@ -5179,8 +5179,15 @@ function Find-ExeInRoot([string]$root, [string[]]$exeNames) {
     $verDir = Join-Path $root 'versions'
     if (Test-Path -LiteralPath $verDir) {
         try {
+            # Sort as versions, not as strings: plain name ordering puts 5.9.1
+            # ahead of 5.12.3, so a leftover older folder would win and the old
+            # binary would be launched. A folder that is not a version falls back
+            # to 0.0 instead of throwing.
             $subs = @(Get-ChildItem -LiteralPath $verDir -Directory -ErrorAction SilentlyContinue |
-                      Sort-Object Name -Descending)
+                      Sort-Object -Property @{ Expression = {
+                          $v = $null
+                          if ([version]::TryParse($_.Name, [ref]$v)) { $v } else { [version]'0.0' }
+                      } } -Descending)
             foreach ($s in $subs) {
                 foreach ($exeName in $exeNames) {
                     $cand = Join-Path $s.FullName $exeName
@@ -5302,8 +5309,17 @@ function Stop-Client([string]$procName) {
     foreach ($p in (Get-ClientProcesses $procName)) { try { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue } catch { } }
     $deadline = (Get-Date).AddSeconds(12)
     while ((Get-Date) -lt $deadline) {
-        if ((Get-ClientProcesses $procName).Count -eq 0) { break }
+        if ((Get-ClientProcesses $procName).Count -eq 0) { return $true }
         Start-Sleep -Milliseconds 300
+    }
+    # Running out the deadline is not proof of success. A client that refuses to
+    # die (a hung child, an antivirus holding the handle) used to be reported as
+    # stopped anyway, which is how "close the client" became a silent no-op that
+    # still told the user it worked. Confirm once more and let the caller see it.
+    $left = @(Get-ClientProcesses $procName)
+    if ($left.Count -gt 0) {
+        Write-Log ("client still running after stop: {0} ({1} processes left)" -f $procName, $left.Count)
+        return $false
     }
     return $true
 }
@@ -7701,10 +7717,20 @@ function Invoke-Api([string]$path, $query, $req) {
             $product = Get-ActiveEdition
             if ($body -and $body.product) { $product = [string]$body.product }
             if (-not (Test-Edition $product)) { $product = Get-ActiveEdition }
-            $stopped = Stop-Client (Get-ProductProc $product)
+            $procName = Get-ProductProc $product
+            # Three outcomes, and only the third is a failure:
+            #   not running at all      -> the goal state already holds, ok
+            #   running and now gone    -> ok
+            #   running and still alive -> ok=false, so the UI stops claiming success
+            $wasRunning = ((Get-ClientProcesses $procName).Count -gt 0)
+            $stopped = Stop-Client $procName
             $reason = ''
             if ($NoProcessControl) { $reason = 'process_control_disabled' }
-            return [pscustomobject]@{ ok = $true; edition = $product; stopped = $stopped; reason = $reason }
+            $stillRunning = ((Get-ClientProcesses $procName).Count -gt 0)
+            if (-not $NoProcessControl -and $stillRunning) {
+                return [pscustomobject]@{ ok = $false; error = 'client_stop_failed'; edition = $product; stopped = $false; wasRunning = $wasRunning; reason = $reason }
+            }
+            return [pscustomobject]@{ ok = $true; edition = $product; stopped = $stopped; wasRunning = $wasRunning; reason = $reason }
         }
 
         '/api/client/restart' {
